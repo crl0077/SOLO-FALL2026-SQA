@@ -7,6 +7,14 @@
 
 # Taintube: Taint Tracking for Security Analysis of Kubernetes Manifests 
 
+## Software Quality Assurance Project
+
+Course: COMP 5710
+Semester: Fall 2026
+Team Name: SOLO
+Team Member: Colin Loosier
+Project Type: Individual
+
 ## Development Environment
 We use Conda to manage the virtual environment for KubeSec. To see the content of the environment, see [environment.yml](./environment.yml).
 
