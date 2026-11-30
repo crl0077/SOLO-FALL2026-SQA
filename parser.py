@@ -14,6 +14,43 @@ import pathlib as pl
 import re
 import subprocess
 import os
+import logging
+import time
+from functools import wraps
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s"
+)
+
+def forensic_log(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+
+        logging.info("FORENSICS | Function: %s | Started", func.__name__)
+
+        try:
+            result = func(*args, **kwargs)
+            logging.info("FORENSICS | Function: %s | Success", func.__name__)
+            return result
+
+        except Exception as error:
+            logging.error(
+                "FORENSICS | Function: %s | Error: %s",
+                func.__name__, type(error).__name__
+            )
+            raise
+
+        finally:
+            duration = time.perf_counter() - start
+            logging.info(
+                "FORENSICS | Function: %s | Duration: %.6f seconds",
+                func.__name__, duration
+            )
+
+    return wrapper
+
 
 #update basepath
 base_path = r" "
