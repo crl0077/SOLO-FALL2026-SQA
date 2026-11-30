@@ -17,6 +17,7 @@ import os
 import logging
 import time
 from functools import wraps
+import inspect
 
 logging.basicConfig(
     level=logging.INFO,
@@ -24,10 +25,34 @@ logging.basicConfig(
 )
 
 def forensic_log(func):
+    if inspect.isgeneratorfunction(func):
+        @wraps(func)
+        def generator_wrapper(*args, **kwargs):
+            start = time.perf_counter()
+            logging.info("FORENSICS | Function: %s | Started", func.__name__)
+
+            try:
+                yield from func(*args, **kwargs)
+                logging.info("FORENSICS | Function: %s | Success", func.__name__)
+
+            except Exception as error:
+                logging.error(
+                    "FORENSICS | Function: %s | Error: %s",
+                    func.__name__, type(error).__name__
+                )
+                raise
+
+            finally:
+                logging.info(
+                    "FORENSICS | Function: %s | Duration: %.6f seconds",
+                    func.__name__, time.perf_counter() - start
+                )
+
+        return generator_wrapper
+
     @wraps(func)
     def wrapper(*args, **kwargs):
         start = time.perf_counter()
-
         logging.info("FORENSICS | Function: %s | Started", func.__name__)
 
         try:
@@ -43,21 +68,19 @@ def forensic_log(func):
             raise
 
         finally:
-            duration = time.perf_counter() - start
             logging.info(
                 "FORENSICS | Function: %s | Duration: %.6f seconds",
-                func.__name__, duration
+                func.__name__, time.perf_counter() - start
             )
 
     return wrapper
-
 
 #update basepath
 base_path = r" "
 
 key_jsonpath_mapping = {}
 
-    
+@forensic_log    
 def checkIfWeirdYAML(yaml_script):
     '''
     to filter invalid YAMLs such as ./github/workflows/ 
@@ -67,7 +90,7 @@ def checkIfWeirdYAML(yaml_script):
         val = True 
     return val 
 
-
+@forensic_log
 def keyMiner(dic_, value):
   '''
   If you give a value, then this function gets the corresponding key, and the keys that call the key 
@@ -89,7 +112,7 @@ def keyMiner(dic_, value):
         return [str(i)] + p
 
 
-
+@forensic_log
 def getKeyRecursively(  dict_, list2hold,  depth_ = 0  ) :
     '''
     gives you ALL keys in a regular/nested dictionary 
@@ -110,7 +133,7 @@ def getKeyRecursively(  dict_, list2hold,  depth_ = 0  ) :
             else: 
                 list2hold.append( (key_, depth_) ) 
     #print(list2hold)               
-
+@forensic_log
 def getValuesRecursively(  dict_   ) :
     '''
     gives you ALL values in a regular/nested dictionary 
@@ -145,7 +168,7 @@ def checkIfValidK8SYaml(path2yaml):
     return val2ret
 
 
-
+@forensic_log
 def getValsFromKey(dict_, target, list_holder  ):
     '''
     If you give a key, then this function gets the corresponding values 
@@ -162,7 +185,7 @@ def getValsFromKey(dict_, target, list_holder  ):
                 elif isinstance(value, list):
                     for ls in value:
                         getValsFromKey(ls, target, list_holder)
-
+@forensic_log
 def checkIfValidHelm(path_script):
     val_ret = False 
     if ( (constants.HELM_KW in path_script) or (constants.CHART_KW in path_script) or (constants.SERVICE_KW in path_script) or (constants.INGRESS_KW in path_script)  or(constants.HELM_DEPLOY_KW in path_script) or (constants.CONFIG_KW in path_script) )  and (constants.VALUE_KW in path_script) :
@@ -176,6 +199,7 @@ def readYAMLAsStr( path_script ):
     return yaml_as_str
 
 # This function checks whether our parser throws an exception for reading the YAML file. 
+@forensic_log
 def checkParseError( path_script ):
     flag = True
     with open(path_script, constants.FILE_READ_FLAG) as yml:
@@ -265,7 +289,7 @@ def count_initial_comment_line (filepath):
 the parent_path (root jsonpath), paths(additional paths) parameters are optional 
 
 This function returns jsonpath for each key in the yaml file and also populates key_jsonpath_mapping dictionary"""
-
+@forensic_log
 def find_json_path_keys(json_file, parent_path='', paths=None):
     #key_jsonpath_mapping = {}
     # print(type(json_file))
@@ -333,7 +357,7 @@ def find_json_path_keys(json_file, parent_path='', paths=None):
 
 """"The following function is used to update the json path in the key_jsonpath_mapping dictionary.
 Useful in MultiYaml file format but redundant in single yaml Need to merge with the above function """
-
+@forensic_log
 def update_json_paths (paths):
     #[3].metadata.name --> .metadata.name
     regex_remove_initial_index = re.compile("^/?(\[)([0-9])+(\])")
@@ -398,7 +422,7 @@ def show_line_for_paths(  filepath, key): #key_jsonpath_mapping is a global dict
     return lines
 
 
-
+@forensic_log
 def getSingleDict4MultiDocs( lis_dic ):
     dict2ret = {} 
     key_lis  = []
