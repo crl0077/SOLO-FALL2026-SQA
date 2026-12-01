@@ -31,6 +31,5 @@ Forensics_Results.png – Forensics evidence.
 
 I learned how fuzz testing can find unexpected errors in Python code. I learned how forensic logging helps identify errors and track function execution. I also learned how GitHub Actions can automatically run tests when changes are made to a repository.
 
-##5. AI Disclosure
-
-The author would like to acknowledge the use of ChatGPT, a language model developed by OpenAI, in the preparation of this assignment. ChatGPT was used to assist with some code error questions I had, forensic logging questions, and preparing project documentation for neat and put together work.
+# AI Disclosure Statement
+The author(s) would like to acknowledge the use of ChatGPT a language model developed by OpenAI, in the preparation of this assignment. ChatGPT was used in the following way(s) in this assignment: installation, troubleshooting, helper functions, and resolving unanticipated issues and errors throughout this project.
