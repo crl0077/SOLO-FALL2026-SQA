@@ -972,7 +972,7 @@ def scanForHTTP( path2script ):
                             run.results.append(result)
                          
     
-    # print(sh_files_configmaps) 
+    # print(sh_files_configmaps)
     return sh_files_configmaps
 
 def scanForUnconfinedSeccomp(path_script ):
