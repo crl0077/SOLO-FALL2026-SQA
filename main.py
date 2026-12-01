@@ -22,7 +22,7 @@ def getCountFromAnalysis(ls_):
             # print( script_name,  within_secret, within_sec_cnt, type(within_secret) ) 
         '''
         templa_secret  = tup_[3]       ### format: a list , we will not use this in dumping       
-        taint_secret   = tup_[4]       ###   format: a list 
+        taint_secret   = tup_[4]       ###   format: a list
         privilege_dic  = tup_[5]
         http_dict      = tup_[6]        
         secuContextDic = tup_[7]
