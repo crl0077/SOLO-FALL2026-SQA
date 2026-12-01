@@ -6,7 +6,7 @@
 
 I created a public GitHub repository, updated the README, implemented fuzz testing for 10 Python methods, and added forensic logging to 10 Python methods. 
 
-Fuzz testing completed 1,000 tests and found 27 unexpected exceptions in the getSingleDict4MultiDocs method. These exceptions were documented as one potential bug. The GitHub Actions workflow ran successfully.
+Fuzz testing completed 1000 tests and found 27 unexpected exceptions in the getSingleDict4MultiDocs method. These exceptions were documented as one potential bug. The GitHub Actions workflow ran successfully.
 
 ## 2. How to Identify My Implementation
 
