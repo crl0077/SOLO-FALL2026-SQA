@@ -33,4 +33,4 @@ I learned how fuzz testing can find unexpected errors in Python code. I learned 
 
 ##5. AI Disclosure
 
-The author would like to acknowledge the use of ChatGPT, a language model developed by OpenAI, in the preparation of this assignment. ChatGPT was used to assist with the fuzz testing code errors assistance, forensic logging questions, and preparing project documentation for neat and put together work.
+The author would like to acknowledge the use of ChatGPT, a language model developed by OpenAI, in the preparation of this assignment. ChatGPT was used to assist with some code error questions I had, forensic logging questions, and preparing project documentation for neat and put together work.
